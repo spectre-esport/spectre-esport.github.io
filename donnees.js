@@ -3,9 +3,11 @@
 // Tout ce qui est écrit ici sera PUBLIC une fois le site en ligne.
 const SITE = {
   // Lien d'invitation, par exemple "https://discord.gg/abc123"
-  discord: "",
+  discord: "https://discord.gg/2pGVc5QjMQ",
 
   membres: [
+    { pseudo: "canardt ♰", role: "Fondateur" },
+    { pseudo: "Kez", role: "Fondateur" },
     // { pseudo: "Pseudo", role: "Joueur", jeu: "Nom du jeu" },
   ],
 
