@@ -1,0 +1,17 @@
+// node test_site.js
+const assert = require("node:assert");
+const { lienDiscord, issue, bilan } = require("./site.js");
+
+assert.strictEqual(lienDiscord("https://discord.gg/abc-123"), "https://discord.gg/abc-123");
+for (const refuse of ["", undefined, "javascript:alert(1)", "https://exemple.com/x", "https://discord.gg/",
+  "https://discord.gg.exemple.com/x"]) {
+  assert.strictEqual(lienDiscord(refuse), null, String(refuse));
+}
+
+assert.strictEqual(issue({ nous: 2, eux: 1 }), "Victoire");
+assert.strictEqual(issue({ nous: "9", eux: "10" }), "Défaite");
+assert.strictEqual(issue({ nous: 1, eux: 1 }), "Égalité");
+assert.strictEqual(bilan([{ nous: 2, eux: 0 }, { nous: 3, eux: 1 }, { nous: 0, eux: 2 }]),
+  "2 victoires, 1 défaite, 0 égalité");
+
+console.log("Tests du site : OK");

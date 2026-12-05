@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectre Esport</title>
+  <meta name="description" content="Spectre Esport : l'équipe, les résultats des matchs et le recrutement.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <nav aria-label="Principale">
+      <a class="marque" href="#accueil">Spectre Esport</a>
+      <a href="#accueil">Accueil</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#resultats">Résultats</a>
+      <a href="#recrutement">Recrutement</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="accueil" id="accueil">
+      <h1 class="apparition">
+        <img class="echo gauche" src="images/logo-large.png" alt="">
+        <img class="echo droite" src="images/logo-large.png" alt="">
+        <img class="logo" src="images/logo-large.png" width="850" height="587" alt="Spectre Esport">
+      </h1>
+      <p class="accroche">Découvre l'équipe, suis nos matchs et postule pour nous rejoindre.</p>
+      <p class="actions">
+        <a class="bouton" href="#recrutement">Postuler</a>
+        <a class="bouton contour" data-discord hidden>Rejoindre le Discord</a>
+      </p>
+    </section>
+
+    <section class="bloc" id="equipe" aria-labelledby="titre-equipe">
+      <h2 id="titre-equipe">L'équipe</h2>
+      <p class="vide" id="equipe-vide">L'effectif n'est pas encore publié. Tu veux en faire partie ?
+        <a href="#recrutement">Voir comment postuler</a>.</p>
+      <ul class="effectif" id="membres"></ul>
+    </section>
+
+    <section class="bloc" id="resultats" aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats">Résultats</h2>
+      <p class="vide" id="resultats-vide">Aucun match publié pour le moment.</p>
+      <div id="resultats-contenu" hidden>
+        <p class="bilan" id="bilan"></p>
+        <ol class="matchs" id="matchs" aria-label="Matchs, du plus récent au plus ancien"></ol>
+      </div>
+    </section>
+
+    <section class="bloc" id="recrutement" aria-labelledby="titre-recrutement">
+      <h2 id="titre-recrutement">Recrutement</h2>
+      <p class="intro" id="postes-vide">Les postes ouverts sont annoncés sur notre Discord.</p>
+      <ul class="postes" id="postes"></ul>
+
+      <h3>Comment postuler</h3>
+      <ol class="etapes">
+        <li><div><strong>Rejoins notre Discord.</strong> <a data-discord hidden>Ouvrir l'invitation</a></div></li>
+        <li><div><strong>Présente-toi</strong> dans le salon <em>nous-rejoindre</em>,
+          ou remplis le formulaire avec la commande <code>/formulaire</code>.</div></li>
+        <li><div><strong>Une question privée ?</strong> Ouvre un ticket dans <em>contacter-le-staff</em>.</div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Spectre Esport</p>
+    <a data-discord hidden>Rejoindre le Discord</a>
+  </footer>
+
+  <script src="donnees.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

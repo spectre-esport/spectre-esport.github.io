@@ -1,0 +1,87 @@
+// Affiche le contenu de donnees.js. Tout passe par textContent : aucun texte n'est interprété comme du HTML.
+"use strict";
+
+function lienDiscord(url) {
+  return /^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(url || "") ? url : null;
+}
+
+function issue(match) {
+  const ecart = Number(match.nous) - Number(match.eux);
+  if (ecart > 0) return "Victoire";
+  return ecart < 0 ? "Défaite" : "Égalité";
+}
+
+function bilan(matchs) {
+  const compter = (type, mot) => {
+    const total = matchs.filter((match) => issue(match) === type).length;
+    return `${total} ${mot}${total > 1 ? "s" : ""}`;
+  };
+  return [compter("Victoire", "victoire"), compter("Défaite", "défaite"), compter("Égalité", "égalité")].join(", ");
+}
+
+function dateFrancaise(texte) {
+  const date = new Date(`${texte}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return texte;
+  return date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function element(balise, texte, classe) {
+  const noeud = document.createElement(balise);
+  noeud.textContent = texte ?? "";
+  if (classe) noeud.className = classe;
+  return noeud;
+}
+
+function fiche(titre, sousTitre, detail) {
+  const ligne = document.createElement("li");
+  ligne.append(element("strong", titre), element("span", sousTitre));
+  if (detail) ligne.append(element("p", detail));
+  return ligne;
+}
+
+function afficher(site) {
+  const lien = lienDiscord(site.discord);
+  if (lien) {
+    for (const ancre of document.querySelectorAll("[data-discord]")) {
+      ancre.href = lien;
+      ancre.hidden = false;
+    }
+  }
+
+  const membres = site.membres || [];
+  for (const membre of membres) {
+    const details = [membre.role, membre.jeu].filter(Boolean).join(", ");
+    document.getElementById("membres").append(fiche(membre.pseudo, details));
+  }
+  document.getElementById("equipe-vide").hidden = membres.length > 0;
+
+  const matchs = [...(site.resultats || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  for (const match of matchs) {
+    const resultat = issue(match);
+    const classe = { Victoire: "victoire", "Défaite": "defaite" }[resultat];
+    const infos = [dateFrancaise(match.date), match.competition, match.jeu].filter(Boolean).join(", ");
+    const ligne = document.createElement("li");
+    ligne.append(element("strong", `contre ${match.adversaire}`),
+      element("span", `${match.nous} - ${match.eux}`, "score"), element("span", resultat, classe),
+      element("span", infos, "infos"));
+    document.getElementById("matchs").append(ligne);
+  }
+  if (matchs.length) {
+    document.getElementById("bilan").textContent = bilan(matchs);
+    document.getElementById("resultats-vide").hidden = true;
+    document.getElementById("resultats-contenu").hidden = false;
+  }
+
+  const postes = site.postes || [];
+  for (const poste of postes) {
+    document.getElementById("postes").append(fiche(poste.titre, poste.jeu, poste.detail));
+  }
+  document.getElementById("postes-vide").hidden = postes.length > 0;
+}
+
+if (typeof document !== "undefined") {
+  // Si donnees.js contient une faute, SITE n'existe pas : la page garde ses messages par défaut.
+  if (typeof SITE !== "undefined") afficher(SITE);
+} else {
+  module.exports = { lienDiscord, issue, bilan };
+}
