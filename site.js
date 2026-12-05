@@ -5,6 +5,11 @@ function lienDiscord(url) {
   return /^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(url || "") ? url : null;
 }
 
+// Seul https est cliquable : un lien "javascript:" ou "data:" ne doit jamais atteindre la page.
+function lienWeb(url) {
+  return /^https:\/\/\S+$/.test(url || "") ? url : null;
+}
+
 function issue(match) {
   const ecart = Number(match.nous) - Number(match.eux);
   if (ecart > 0) return "Victoire";
@@ -77,11 +82,25 @@ function afficher(site) {
     document.getElementById("postes").append(fiche(poste.titre, poste.jeu, poste.detail));
   }
   document.getElementById("postes-vide").hidden = postes.length > 0;
+
+  const sponsors = site.sponsors || [];
+  for (const sponsor of sponsors) {
+    const ligne = fiche(sponsor.nom, sponsor.detail);
+    const adresse = lienWeb(sponsor.lien);
+    if (adresse) {
+      const ancre = element("a", "Voir le site");
+      ancre.href = adresse;
+      ancre.rel = "sponsored noopener";
+      ligne.append(ancre);
+    }
+    document.getElementById("liste-sponsors").append(ligne);
+  }
+  document.getElementById("sponsors-vide").hidden = sponsors.length > 0;
 }
 
 if (typeof document !== "undefined") {
   // Si donnees.js contient une faute, SITE n'existe pas : la page garde ses messages par défaut.
   if (typeof SITE !== "undefined") afficher(SITE);
 } else {
-  module.exports = { lienDiscord, issue, bilan };
+  module.exports = { lienDiscord, lienWeb, issue, bilan };
 }

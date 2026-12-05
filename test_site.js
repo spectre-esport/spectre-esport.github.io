@@ -1,6 +1,11 @@
 // node test_site.js
 const assert = require("node:assert");
-const { lienDiscord, issue, bilan } = require("./site.js");
+const { lienDiscord, lienWeb, issue, bilan } = require("./site.js");
+
+assert.strictEqual(lienWeb("https://exemple.com/page?a=1"), "https://exemple.com/page?a=1");
+for (const refuse of ["", undefined, "http://exemple.com", "javascript:alert(1)", "https://", "https://exemple.com/a b"]) {
+  assert.strictEqual(lienWeb(refuse), null, String(refuse));
+}
 
 assert.strictEqual(lienDiscord("https://discord.gg/abc-123"), "https://discord.gg/abc-123");
 for (const refuse of ["", undefined, "javascript:alert(1)", "https://exemple.com/x", "https://discord.gg/",

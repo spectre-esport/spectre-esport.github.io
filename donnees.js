@@ -18,4 +18,8 @@ const SITE = {
   postes: [
     // { titre: "Joueur", jeu: "Nom du jeu", detail: "Ce que vous cherchez." },
   ],
+
+  sponsors: [
+    // { nom: "Nom du sponsor", detail: "Ce qu'il fait.", lien: "https://exemple.com" },
+  ],
 };

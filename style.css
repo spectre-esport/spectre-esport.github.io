@@ -72,6 +72,8 @@ h3 { margin: 3.5rem 0 1.5rem; font: italic 700 1.9rem/1.1 var(--titre); }
 .effectif strong, .postes strong { display: block; font: 700 1.55rem/1.2 var(--titre); overflow-wrap: anywhere; }
 .effectif span, .postes span { display: block; color: var(--cendre); }
 .postes p { margin: 0.5rem 0 0; }
+.postes a { display: inline-block; margin-top: 0.5rem; }
+#sponsors .intro { margin-bottom: 2rem; }
 
 .bilan { margin: 0 0 1rem; font: 700 1.4rem/1.3 var(--titre); }
 .matchs { list-style: none; margin: 0; padding: 0; }
@@ -95,8 +97,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
 footer p { margin: 0; }
 
 @media (max-width: 36rem) {
-  .barre nav { justify-content: space-between; column-gap: 0.75rem; }
+  .barre nav { justify-content: space-between; column-gap: 0.5rem; font-size: 0.95rem; }
   .barre .marque { flex-basis: 100%; }
+  /* Le nom du site mène déjà à l'accueil : sans ce lien, les quatre autres tiennent sur une ligne. */
+  .barre .lien-accueil { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

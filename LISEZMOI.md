@@ -4,8 +4,8 @@
 Double-cliquer sur `index.html`.
 
 ## Changer le contenu
-Ouvrir `donnees.js` avec le Bloc-notes : lien Discord, membres, résultats, postes. Enregistrer, puis
-recharger la page (`F5`). Les exemples sont dans le fichier.
+Ouvrir `donnees.js` avec le Bloc-notes : lien Discord, membres, résultats, postes, sponsors. Enregistrer, puis
+recharger la page (`F5`). Les exemples sont dans le fichier. Pour un sponsor, seul un lien `https://` est cliquable.
 
 ## Mettre en ligne gratuitement (GitHub Pages)
 1. Créer un compte sur https://github.com.
