@@ -30,6 +30,19 @@ function dateFrancaise(texte) {
   return date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
 
+// Un match commencé depuis moins de trois heures reste affiché.
+function prochains(matchs, maintenant) {
+  return matchs.filter((match) => new Date(match.date).getTime() > maintenant - 3 * 3600 * 1000)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+}
+
+function dateEtHeure(texte) {
+  const date = new Date(texte);
+  if (Number.isNaN(date.getTime())) return texte;
+  return date.toLocaleString("fr-FR",
+    { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+}
+
 function element(balise, texte, classe) {
   const noeud = document.createElement(balise);
   noeud.textContent = texte ?? "";
@@ -42,6 +55,19 @@ function fiche(titre, sousTitre, detail) {
   ligne.append(element("strong", titre), element("span", sousTitre));
   if (detail) ligne.append(element("p", detail));
   return ligne;
+}
+
+function afficherCalendrier(matchs) {
+  const liste = prochains(matchs, Date.now());
+  for (const match of liste) {
+    const presents = (match.presents || []).join(", ");
+    const ligne = document.createElement("li");
+    ligne.append(element("strong", `contre ${match.adversaire}`),
+      element("span", [dateEtHeure(match.date), match.jeu, match.competition].filter(Boolean).join(", "), "infos"),
+      element("span", presents ? `Joueurs présents : ${presents}` : "Aucun joueur inscrit pour le moment.", "infos"));
+    document.getElementById("prochains").append(ligne);
+  }
+  document.getElementById("calendrier-vide").hidden = liste.length > 0;
 }
 
 function afficher(site) {
@@ -101,6 +127,7 @@ function afficher(site) {
 if (typeof document !== "undefined") {
   // Si donnees.js contient une faute, SITE n'existe pas : la page garde ses messages par défaut.
   if (typeof SITE !== "undefined") afficher(SITE);
+  if (typeof CALENDRIER !== "undefined") afficherCalendrier(CALENDRIER);
 } else {
-  module.exports = { lienDiscord, lienWeb, issue, bilan };
+  module.exports = { lienDiscord, lienWeb, issue, bilan, prochains };
 }

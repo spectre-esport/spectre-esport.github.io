@@ -81,6 +81,8 @@ h3 { margin: 3.5rem 0 1.5rem; font: italic 700 1.9rem/1.1 var(--titre); }
   align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--braise); }
 .matchs strong { font: 700 1.35rem/1.25 var(--titre); overflow-wrap: anywhere; }
 .matchs .infos { grid-column: 1 / -1; color: var(--cendre); }
+.agenda strong { grid-column: 1 / -1; }
+.agenda .infos { overflow-wrap: anywhere; }
 .score { font: 700 1.35rem/1 var(--titre); white-space: nowrap; }
 .victoire { color: var(--rose); font-weight: 700; }
 .defaite { color: var(--cendre); }
@@ -97,10 +99,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1r
 footer p { margin: 0; }
 
 @media (max-width: 36rem) {
-  .barre nav { justify-content: space-between; column-gap: 0.5rem; font-size: 0.95rem; }
-  .barre .marque { flex-basis: 100%; }
-  /* Le nom du site mène déjà à l'accueil : sans ce lien, les quatre autres tiennent sur une ligne. */
-  .barre .lien-accueil { display: none; }
+  /* Six liens sur deux rangées : le menu défile avec la page pour ne pas manger l'écran. */
+  .barre { position: static; }
+  .barre nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between;
+    gap: 0.15rem 0.5rem; font-size: 0.95rem; }
+  .barre .marque { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

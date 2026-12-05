@@ -1,6 +1,12 @@
 // node test_site.js
 const assert = require("node:assert");
-const { lienDiscord, lienWeb, issue, bilan } = require("./site.js");
+const { lienDiscord, lienWeb, issue, bilan, prochains } = require("./site.js");
+
+assert.deepStrictEqual(prochains([
+  { date: "2026-12-12T20:00-05:00", adversaire: "B" },
+  { date: "2026-12-05T10:00-05:00", adversaire: "A" }, // commencé depuis deux heures : encore affiché
+  { date: "2026-12-04T20:00-05:00", adversaire: "passé" },
+], Date.parse("2026-12-05T12:00-05:00")).map((match) => match.adversaire), ["A", "B"]);
 
 assert.strictEqual(lienWeb("https://exemple.com/page?a=1"), "https://exemple.com/page?a=1");
 for (const refuse of ["", undefined, "http://exemple.com", "javascript:alert(1)", "https://", "https://exemple.com/a b"]) {
