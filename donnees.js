@@ -6,8 +6,8 @@ const SITE = {
   discord: "https://discord.gg/2pGVc5QjMQ",
 
   membres: [
-    { pseudo: "canardt ♰", role: "Fondateur" },
     { pseudo: "Kez", role: "Fondateur" },
+    { pseudo: "canardt ♰", role: "Développeur et soutien technique" },
     // { pseudo: "Pseudo", role: "Joueur", jeu: "Nom du jeu" },
   ],
 
