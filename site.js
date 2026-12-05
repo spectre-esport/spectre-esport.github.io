@@ -75,6 +75,8 @@ function afficher(site) {
   if (lien) {
     for (const ancre of document.querySelectorAll("[data-discord]")) {
       ancre.href = lien;
+      ancre.target = "_blank"; // le site reste ouvert dans son onglet
+      ancre.rel = "noopener";
       ancre.hidden = false;
     }
   }
@@ -116,6 +118,7 @@ function afficher(site) {
     if (adresse) {
       const ancre = element("a", "Voir le site");
       ancre.href = adresse;
+      ancre.target = "_blank";
       ancre.rel = "sponsored noopener";
       ligne.append(ancre);
     }
